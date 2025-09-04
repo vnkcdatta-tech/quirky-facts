@@ -1,0 +1,106 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quirky Fact Zone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+}
+
+    h1 {
+      font-size: 3em;
+      color: #333;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px #fff;
+}
+
+    #fact-box {
+      background: #fff8dc;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      max-width: 600px;
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      transition: all 0.3s ease-in-out;
+}
+
+    button {
+      padding: 12px 24px;
+      font-size: 1em;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: background-color 0.2s ease;
+}
+
+    button:hover {
+      background-color: #ff3b2e;
+}
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #555;
+}
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+}
+
+      #fact-box {
+        font-size: 1.2em;
+        padding: 20px;
+}
+}
+  </style>
+</head>
+<body>
+  <h1>Quirky Fact Zone 🤓</h1>
+  <div id="fact-box">Click the button to reveal a quirky fact!</div>
+  <button onclick="showFact()">Give Me a Fact!</button>
+
+  <footer>Made with curiosity and caffeine ☕</footer>
+
+  <script>
+    const facts = [
+      "Bananas are berries, but strawberries aren't.",
+      "Octopuses have three hearts and blue blood.",
+      "A group of flamingos is called a 'flamboyance'.",
+      "Wombat poop is cube-shaped.",
+      "There's a species of jellyfish that can live forever.",
+      "Scotland has 421 words for 'snow'.",
+      "Sharks existed before trees did.",
+      "Sloths can hold their breath longer than dolphins.",
+      "The Eiffel Tower can grow over 6 inches in summer.",
+      "Honey never spoils. Archaeologists have found edible honey in ancient tombs."
+    ];
+
+    function showFact() {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      const factBox = document.getElementById("fact-box");
+      factBox.textContent = facts[randomIndex];
+      factBox.style.transform = "scale(1.05)";
+      setTimeout(() => {
+        factBox.style.transform = "scale(1)";
+}, 200);
+}
+  </script>
+</body>
+</html>
